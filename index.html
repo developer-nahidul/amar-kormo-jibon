@@ -1,0 +1,1156 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14532d">
+<title>আমার কর্মজীবন | Advanced Management</title>
+
+<style>
+:root{
+  --green:#14532d;
+  --green2:#166534;
+  --mint:#dcfce7;
+  --ink:#17231b;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --paper:#f4f7f5;
+  --white:#fff;
+  --red:#b91c1c;
+  --blue:#2563eb;
+  --shadow:0 8px 28px #0f172a0c;
+}
+body.dark{
+  --ink:#e5e7eb;
+  --muted:#94a3b8;
+  --line:#334155;
+  --paper:#0f172a;
+  --white:#1e293b;
+  --mint:#153c2b;
+  --shadow:0 8px 28px #00000020;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;
+  line-height:1.55;
+  transition:.2s;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.top{
+  background:linear-gradient(120deg,#123b25,#166534);
+  color:white;padding:22px;
+}
+.top-inner{
+  max-width:1300px;margin:auto;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;flex-wrap:wrap;
+}
+.top h1{margin:0;font-size:27px}
+.top p{margin:5px 0 0;color:#d1fae5}
+.wrap{max-width:1300px;margin:auto;padding:20px}
+.layout{display:grid;grid-template-columns:240px 1fr;gap:20px}
+.side,.panel,.stat{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:15px;
+  box-shadow:var(--shadow);
+}
+.side{padding:12px;height:max-content;position:sticky;top:12px}
+.nav{
+  width:100%;border:0;background:transparent;text-align:left;
+  padding:11px 12px;border-radius:9px;color:var(--ink);margin:2px 0;
+}
+.nav.active,.nav:hover{background:var(--mint);color:var(--green2);font-weight:700}
+body.dark .nav.active{color:#86efac}
+.content{min-width:0}
+.page{display:none}
+.page.active{display:block}
+.heading{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin:0 0 16px;flex-wrap:wrap;
+}
+.heading h2{margin:0;font-size:22px}
+.muted{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.stat{padding:17px}
+.stat small{color:var(--muted)}
+.stat strong{display:block;font-size:25px;margin-top:4px}
+.panel{padding:18px;margin-bottom:15px}
+.panel h3{margin:0 0 12px;font-size:17px}
+.btn{
+  border:0;background:var(--green2);color:white;
+  padding:9px 14px;border-radius:9px;
+}
+.btn:hover{background:var(--green)}
+.btn.light{background:var(--mint);color:var(--green2)}
+.btn.danger{background:#fee2e2;color:var(--red)}
+.btn.blue{background:#dbeafe;color:#1d4ed8}
+.btn.small{padding:6px 10px;font-size:13px}
+.btn.gray{background:#e2e8f0;color:#334155}
+body.dark .btn.gray{background:#334155;color:white}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.field{
+  display:flex;flex-direction:column;gap:5px;
+  margin:10px 0;flex:1;min-width:150px;
+}
+.field label{font-size:14px;color:var(--muted)}
+.field input,.field textarea,.field select,
+input,textarea,select{
+  border:1px solid var(--line);border-radius:8px;
+  padding:10px;background:var(--white);color:var(--ink);width:100%;
+}
+.field textarea{min-height:95px;resize:vertical}
+.list{display:flex;flex-direction:column;gap:9px}
+.item{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;padding:11px 12px;
+  border:1px solid var(--line);border-radius:10px;
+}
+.item p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.item-main{min-width:0;flex:1;overflow-wrap:anywhere}
+.empty{
+  padding:20px;text-align:center;color:var(--muted);
+  border:1px dashed var(--line);border-radius:10px;
+}
+.tag{
+  display:inline-block;background:#f1f5f9;
+  border-radius:30px;padding:3px 9px;font-size:12px;color:#475569;
+}
+body.dark .tag{background:#334155;color:#cbd5e1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.notice{
+  background:#fffbeb;border:1px solid #fde68a;
+  color:#854d0e;border-radius:10px;padding:12px;font-size:14px;
+}
+.foot{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.progress{
+  height:10px;background:var(--line);
+  border-radius:10px;overflow:hidden;margin-top:8px;
+}
+.progress div{height:100%;background:#16a34a;transition:.3s}
+.task-done{text-decoration:line-through;color:var(--muted)}
+.badge-high{color:#b91c1c}
+.badge-medium{color:#d97706}
+.badge-low{color:#16a34a}
+.searchbox{max-width:320px}
+.timer{
+  font-size:65px;font-weight:bold;text-align:center;
+  margin:15px 0;font-variant-numeric:tabular-nums;
+}
+.chart-bar{
+  display:flex;align-items:center;gap:10px;margin:12px 0;
+}
+.chart-bar label{width:85px;font-size:14px}
+.chart-track{flex:1;background:var(--line);height:13px;border-radius:20px;overflow:hidden}
+.chart-fill{height:100%;background:#16a34a;border-radius:20px}
+.smalltext{font-size:12px;color:var(--muted)}
+#globalSearch{max-width:280px}
+@media(max-width:1000px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:800px){
+  .layout{grid-template-columns:1fr}
+  .side{position:static;display:grid;grid-template-columns:repeat(2,1fr)}
+  .two{grid-template-columns:1fr}
+}
+@media(max-width:440px){
+  .wrap{padding:12px}
+  .grid{grid-template-columns:1fr 1fr}
+  .heading{align-items:flex-start}
+  .side{grid-template-columns:1fr 1fr}
+  .panel{padding:14px}
+  .top h1{font-size:23px}
+  .item{align-items:flex-start}
+  .timer{font-size:48px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div>
+      <h1>📚 আমার কর্মজীবন</h1>
+      <p>Personal Life, Career & Productivity Manager</p>
+    </div>
+    <div class="row">
+      <button class="btn light" onclick="toggleTheme()">🌙 / ☀️</button>
+      <button class="btn light" onclick="exportData()">⬇ Backup</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="layout">
+
+<aside class="side">
+  <button class="nav active" data-page="home">🏠 Dashboard</button>
+  <button class="nav" data-page="tasks">☑ Tasks</button>
+  <button class="nav" data-page="projects">📁 Projects</button>
+  <button class="nav" data-page="calendar">📅 Calendar</button>
+  <button class="nav" data-page="goals">🎯 Goals</button>
+  <button class="nav" data-page="skills">🧠 Skills</button>
+  <button class="nav" data-page="jobs">💼 Job Tracker</button>
+  <button class="nav" data-page="notes">📝 Notes</button>
+  <button class="nav" data-page="routine">🔄 Routine</button>
+  <button class="nav" data-page="focus">⏱ Focus Timer</button>
+  <button class="nav" data-page="finance">💰 Finance</button>
+  <button class="nav" data-page="analytics">📊 Analytics</button>
+  <button class="nav" data-page="backup">⚙ Settings & Backup</button>
+</aside>
+
+<main class="content">
+
+<!-- DASHBOARD -->
+<section class="page active" id="home">
+  <div class="heading">
+    <div>
+      <h2>Dashboard</h2>
+      <div class="muted">আপনার দৈনিক কাজ ও অগ্রগতি</div>
+    </div>
+    <span class="tag" id="today"></span>
+  </div>
+
+  <div class="grid">
+    <div class="stat"><small>মোট কাজ</small><strong id="totalTasks">০</strong></div>
+    <div class="stat"><small>সম্পন্ন</small><strong id="completedTasks">০</strong></div>
+    <div class="stat"><small>প্রজেক্ট</small><strong id="projectCount">০</strong></div>
+    <div class="stat"><small>মোট লক্ষ্য</small><strong id="goalCount">০</strong></div>
+  </div>
+
+  <div class="panel" style="margin-top:15px">
+    <h3>Task Progress</h3>
+    <div id="progressText" class="muted">0%</div>
+    <div class="progress"><div id="progressBar" style="width:0%"></div></div>
+  </div>
+
+  <div class="panel">
+    <h3>দ্রুত কাজ যোগ করুন</h3>
+    <div class="row">
+      <input id="quickTask" placeholder="কাজ লিখুন...">
+      <button class="btn" onclick="quickAddTask()">যোগ করুন</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>আজকের কাজ</h3>
+    <div id="todayTasks" class="list"></div>
+  </div>
+
+  <div class="panel">
+    <h3>সাম্প্রতিক কাজ</h3>
+    <div id="recentTasks" class="list"></div>
+  </div>
+</section>
+
+<!-- TASKS -->
+<section class="page" id="tasks">
+  <div class="heading">
+    <div><h2>Task Management</h2><div class="muted">কাজ তৈরি, সম্পন্ন ও পরিচালনা</div></div>
+  </div>
+
+  <div class="panel">
+    <h3>নতুন কাজ</h3>
+    <div class="field"><label>কাজের নাম</label><input id="taskName"></div>
+    <div class="field"><label>বিবরণ</label><textarea id="taskDesc" placeholder="কাজের বিস্তারিত"></textarea></div>
+    <div class="row">
+      <div class="field"><label>Deadline</label><input id="taskDate" type="date"></div>
+      <div class="field"><label>Priority</label>
+        <select id="taskPriority">
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+          <option value="Low">Low</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>Project</label><select id="taskProject"><option value="">কোনো প্রজেক্ট নয়</option></select></div>
+    <button class="btn" onclick="addTask()">কাজ যোগ করুন</button>
+  </div>
+
+  <div class="panel">
+    <div class="row">
+      <input id="taskSearch" placeholder="কাজ খুঁজুন..." oninput="renderTasks()">
+      <select id="taskFilter" onchange="renderTasks()">
+        <option value="all">সব কাজ</option>
+        <option value="active">অসম্পন্ন</option>
+        <option value="done">সম্পন্ন</option>
+        <option value="today">আজকের কাজ</option>
+        <option value="overdue">Overdue</option>
+      </select>
+    </div>
+    <hr>
+    <div id="taskList" class="list"></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="page" id="projects">
+  <div class="heading"><h2>Project Management</h2></div>
+
+  <div class="panel">
+    <h3>নতুন প্রজেক্ট</h3>
+    <div class="field"><label>Project Name</label><input id="projectName"></div>
+    <div class="field"><label>Description</label><textarea id="projectDesc"></textarea></div>
+    <div class="field"><label>Deadline</label><input id="projectDate" type="date"></div>
+    <button class="btn" onclick="addProject()">প্রজেক্ট তৈরি</button>
+  </div>
+
+  <div class="panel">
+    <h3>প্রজেক্টসমূহ</h3>
+    <div id="projectList" class="list"></div>
+  </div>
+</section>
+
+<!-- CALENDAR -->
+<section class="page" id="calendar">
+  <div class="heading"><h2>Calendar & Events</h2></div>
+  <div class="panel">
+    <h3>নতুন ইভেন্ট</h3>
+    <div class="field"><label>ইভেন্ট</label><input id="eventName"></div>
+    <div class="row">
+      <div class="field"><label>তারিখ</label><input type="date" id="eventDate"></div>
+      <div class="field"><label>সময়</label><input type="time" id="eventTime"></div>
+    </div>
+    <div class="field"><label>বিবরণ</label><textarea id="eventDesc"></textarea></div>
+    <button class="btn" onclick="addEvent()">ইভেন্ট যোগ করুন</button>
+  </div>
+  <div class="panel"><h3>ইভেন্ট তালিকা</h3><div id="eventList" class="list"></div></div>
+</section>
+
+<!-- GOALS -->
+<section class="page" id="goals">
+  <div class="heading"><h2>Goal Tracker</h2></div>
+  <div class="panel">
+    <h3>নতুন লক্ষ্য</h3>
+    <div class="field"><label>লক্ষ্য</label><input id="goalName"></div>
+    <div class="row">
+      <div class="field"><label>Deadline</label><input id="goalDate" type="date"></div>
+      <div class="field"><label>Target (%)</label><input id="goalTarget" type="number" min="1" max="100" value="100"></div>
+    </div>
+    <button class="btn" onclick="addGoal()">লক্ষ্য যোগ করুন</button>
+  </div>
+  <div class="panel"><h3>লক্ষ্যসমূহ</h3><div id="goalList" class="list"></div></div>
+</section>
+
+<!-- SKILLS -->
+<section class="page" id="skills">
+  <div class="heading"><h2>Skill Tracker</h2></div>
+  <div class="panel">
+    <h3>নতুন Skill</h3>
+    <div class="field"><label>Skill Name</label><input id="skillName" placeholder="JavaScript"></div>
+    <div class="field"><label>অগ্রগতি (%)</label><input id="skillProgress" type="number" min="0" max="100" value="0"></div>
+    <button class="btn" onclick="addSkill()">Skill যোগ করুন</button>
+  </div>
+  <div class="panel"><h3>আমার Skills</h3><div id="skillList" class="list"></div></div>
+</section>
+
+<!-- JOB TRACKER -->
+<section class="page" id="jobs">
+  <div class="heading"><h2>Job Application Tracker</h2></div>
+  <div class="panel">
+    <h3>নতুন আবেদন</h3>
+    <div class="row">
+      <div class="field"><label>Company</label><input id="jobCompany"></div>
+      <div class="field"><label>Position</label><input id="jobPosition"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>Apply Date</label><input id="jobDate" type="date"></div>
+      <div class="field"><label>Status</label>
+        <select id="jobStatus">
+          <option>Applied</option>
+          <option>Interview</option>
+          <option>Shortlisted</option>
+          <option>Rejected</option>
+          <option>Offer</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>Notes</label><textarea id="jobNote"></textarea></div>
+    <button class="btn" onclick="addJob()">আবেদন সংরক্ষণ</button>
+  </div>
+  <div class="panel"><h3>আবেদনের তালিকা</h3><div id="jobList" class="list"></div></div>
+</section>
+
+<!-- NOTES -->
+<section class="page" id="notes">
+  <div class="heading"><h2>Notes</h2></div>
+  <div class="panel">
+    <h3>নতুন নোট</h3>
+    <div class="field"><label>Title</label><input id="noteTitle"></div>
+    <div class="field"><label>Content</label><textarea id="noteBody"></textarea></div>
+    <button class="btn" onclick="addNote()">নোট সংরক্ষণ</button>
+  </div>
+  <div class="panel">
+    <input id="noteSearch" placeholder="নোট খুঁজুন..." oninput="renderNotes()">
+    <hr>
+    <div id="noteList" class="list"></div>
+  </div>
+</section>
+
+<!-- ROUTINE -->
+<section class="page" id="routine">
+  <div class="heading"><h2>Routine & Habit</h2></div>
+  <div class="panel">
+    <h3>আজকের অভ্যাস</h3>
+    <div class="two">
+      <div class="field"><label>ঘুম (ঘণ্টা)</label><input type="number" min="0" max="24" id="sleep"></div>
+      <div class="field"><label>পানি (গ্লাস)</label><input type="number" min="0" id="water"></div>
+      <div class="field"><label>পড়াশোনা/শেখা (মিনিট)</label><input type="number" min="0" id="learning"></div>
+      <div class="field"><label>ব্যায়াম (মিনিট)</label><input type="number" min="0" id="exercise"></div>
+    </div>
+    <div class="field"><label>আজকের লক্ষ্য</label><input id="routineGoal"></div>
+    <button class="btn" onclick="saveRoutine()">সংরক্ষণ</button>
+  </div>
+  <div class="panel"><h3>আজকের রুটিন</h3><div id="routineView"></div></div>
+</section>
+
+<!-- FOCUS -->
+<section class="page" id="focus">
+  <div class="heading"><h2>Focus Timer</h2></div>
+  <div class="panel">
+    <h3>Pomodoro Timer</h3>
+    <div class="field"><label>সময় (মিনিট)</label><input type="number" id="timerMinutes" value="25" min="1" max="180"></div>
+    <div class="timer" id="timerDisplay">25:00</div>
+    <div class="row" style="justify-content:center">
+      <button class="btn" onclick="startTimer()">▶ Start</button>
+      <button class="btn light" onclick="pauseTimer()">⏸ Pause</button>
+      <button class="btn danger" onclick="resetTimer()">↻ Reset</button>
+    </div>
+    <p class="muted" style="text-align:center">সময় শেষ হলে একটি নোটিফিকেশন দেখানো হবে।</p>
+  </div>
+</section>
+
+<!-- FINANCE -->
+<section class="page" id="finance">
+  <div class="heading"><h2>Finance Manager</h2></div>
+  <div class="panel">
+    <h3>নতুন হিসাব</h3>
+    <div class="row">
+      <div class="field"><label>ধরন</label>
+        <select id="moneyType"><option value="income">আয়</option><option value="expense">ব্যয়</option></select>
+      </div>
+      <div class="field"><label>Amount (৳)</label><input id="moneyAmount" type="number" min="0"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>Category</label><input id="moneyCategory" placeholder="যেমন: শিক্ষা"></div>
+      <div class="field"><label>Description</label><input id="moneyDesc"></div>
+    </div>
+    <button class="btn" onclick="addMoney()">হিসাব যোগ</button>
+  </div>
+
+  <div class="grid">
+    <div class="stat"><small>মোট আয়</small><strong id="incomeTotal">৳০</strong></div>
+    <div class="stat"><small>মোট ব্যয়</small><strong id="expenseTotal">৳০</strong></div>
+    <div class="stat"><small>অবশিষ্ট</small><strong id="balanceTotal">৳০</strong></div>
+    <div class="stat"><small>লেনদেন</small><strong id="transactionCount">০</strong></div>
+  </div>
+  <div class="panel" style="margin-top:15px"><h3>লেনদেন</h3><div id="moneyList" class="list"></div></div>
+</section>
+
+<!-- ANALYTICS -->
+<section class="page" id="analytics">
+  <div class="heading"><h2>Analytics</h2></div>
+  <div class="grid">
+    <div class="stat"><small>Task Completion</small><strong id="analyticsCompletion">0%</strong></div>
+    <div class="stat"><small>Active Tasks</small><strong id="analyticsActive">০</strong></div>
+    <div class="stat"><small>Skills</small><strong id="analyticsSkills">০</strong></div>
+    <div class="stat"><small>Completed Goals</small><strong id="analyticsGoals">০</strong></div>
+  </div>
+  <div class="panel" style="margin-top:15px">
+    <h3>Task Status</h3>
+    <div id="taskChart"></div>
+  </div>
+  <div class="panel">
+    <h3>Financial Summary</h3>
+    <div id="financeChart"></div>
+  </div>
+</section>
+
+<!-- BACKUP -->
+<section class="page" id="backup">
+  <div class="heading"><h2>Settings & Backup</h2></div>
+  <div class="panel">
+    <h3>ডেটা Backup</h3>
+    <p class="muted">JSON ফাইলে আপনার সমস্ত তথ্য সংরক্ষণ করুন।</p>
+    <div class="row">
+      <button class="btn" onclick="exportData()">⬇ Backup Download</button>
+      <label class="btn light" for="importFile">⬆ Restore Backup</label>
+      <input id="importFile" type="file" accept=".json,application/json" style="display:none" onchange="importData(event)">
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Global Search</h3>
+    <input id="globalSearch" placeholder="কাজ, নোট, প্রজেক্ট, লক্ষ্য..." oninput="globalSearch()">
+    <div id="searchResults" class="list" style="margin-top:12px"></div>
+  </div>
+  <div class="panel">
+    <h3>Theme</h3>
+    <button class="btn light" onclick="toggleTheme()">Dark / Light Mode</button>
+  </div>
+  <div class="panel">
+    <h3>ডেটা</h3>
+    <div class="notice">তথ্য আপনার ব্রাউজারের LocalStorage-এ সংরক্ষিত হয়। অন্য ডিভাইসে স্বয়ংক্রিয়ভাবে যাবে না। নিয়মিত ব্যাকআপ রাখুন।</div>
+    <hr>
+    <button class="btn danger" onclick="clearData()">সব তথ্য মুছুন</button>
+  </div>
+</section>
+
+</main>
+</div>
+<div class="foot">আমার কর্মজীবন · Advanced Personal Management System</div>
+</div>
+
+<script>
+const KEY='amarKormojibon_advanced_v2';
+
+function fresh(){
+  return {
+    tasks:[],projects:[],events:[],goals:[],
+    skills:[],jobs:[],notes:[],routine:{},
+    money:[],theme:'light'
+  };
+}
+
+function load(){
+  try{
+    const d=JSON.parse(localStorage.getItem(KEY));
+    return d&&typeof d==='object'?{...fresh(),...d}:fresh();
+  }catch(e){return fresh()}
+}
+
+let data=load();
+
+function save(){
+  try{
+    localStorage.setItem(KEY,JSON.stringify(data));
+    render();
+  }catch(e){
+    alert('ডেটা সংরক্ষণ করা যাচ্ছে না। ব্রাউজারের Storage পরীক্ষা করুন।');
+  }
+}
+
+function uid(){
+  return Date.now()+Math.floor(Math.random()*10000);
+}
+
+function esc(s){
+  return String(s??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;',
+    '"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+function bn(n){
+  return Number(n||0).toLocaleString('bn-BD');
+}
+
+function today(){
+  const d=new Date();
+  const offset=d.getTimezoneOffset();
+  return new Date(d.getTime()-offset*60000).toISOString().slice(0,10);
+}
+
+function fmtDate(d){
+  if(!d)return 'তারিখ নেই';
+  return new Date(d+'T00:00:00').toLocaleDateString('bn-BD');
+}
+
+function el(id){
+  return document.getElementById(id);
+}
+
+document.querySelectorAll('.nav').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    el(b.dataset.page).classList.add('active');
+  });
+});
+
+function toggleTheme(){
+  data.theme=data.theme==='dark'?'light':'dark';
+  document.body.classList.toggle('dark',data.theme==='dark');
+  save();
+}
+
+function addTask(){
+  const name=el('taskName').value.trim();
+  if(!name)return alert('কাজের নাম লিখুন');
+
+  data.tasks.unshift({
+    id:uid(),name,
+    desc:el('taskDesc').value.trim(),
+    date:el('taskDate').value,
+    priority:el('taskPriority').value,
+    project:el('taskProject').value,
+    done:false,created:today()
+  });
+
+  el('taskName').value='';
+  el('taskDesc').value='';
+  el('taskDate').value='';
+  save();
+}
+
+function quickAddTask(){
+  const n=el('quickTask').value.trim();
+  if(!n)return;
+  data.tasks.unshift({
+    id:uid(),name:n,desc:'',
+    date:'',priority:'Medium',
+    project:'',done:false,created:today()
+  });
+  el('quickTask').value='';
+  save();
+}
+
+function toggleTask(id){
+  const t=data.tasks.find(x=>x.id==id);
+  if(t)t.done=!t.done;
+  save();
+}
+
+function deleteTask(id){
+  if(!confirm('কাজটি মুছবেন?'))return;
+  data.tasks=data.tasks.filter(x=>x.id!=id);
+  save();
+}
+
+function editTask(id){
+  const t=data.tasks.find(x=>x.id==id);
+  if(!t)return;
+
+  const n=prompt('কাজের নাম:',t.name);
+  if(n===null)return;
+  if(!n.trim())return alert('কাজের নাম খালি রাখা যাবে না');
+
+  const d=prompt('বিবরণ:',t.desc||'');
+  if(d===null)return;
+
+  t.name=n.trim();
+  t.desc=d;
+  save();
+}
+
+function taskHTML(t){
+  const p=t.priority||'Medium';
+  const cls=p==='High'?'badge-high':p==='Low'?'badge-low':'badge-medium';
+
+  return `<div class="item">
+    <div class="item-main">
+      <strong class="${t.done?'task-done':''}">${esc(t.name)}</strong>
+      <p>${t.date?'Deadline: '+fmtDate(t.date):'Deadline নেই'} · <span class="${cls}">${esc(p)}</span></p>
+      ${t.desc?`<p>${esc(t.desc)}</p>`:''}
+      ${t.project?`<p>Project: ${esc(projectName(t.project))}</p>`:''}
+    </div>
+    <div class="row">
+      <button class="btn light small" onclick="toggleTask(${t.id})">${t.done?'Undo':'Done'}</button>
+      <button class="btn gray small" onclick="editTask(${t.id})">Edit</button>
+      <button class="btn danger small" onclick="deleteTask(${t.id})">Delete</button>
+    </div>
+  </div>`;
+}
+
+function renderTasks(){
+  const q=(el('taskSearch')?.value||'').toLowerCase();
+  const filter=el('taskFilter')?.value||'all';
+  let arr=data.tasks.filter(t=>t.name.toLowerCase().includes(q)||(t.desc||'').toLowerCase().includes(q));
+
+  if(filter==='active')arr=arr.filter(t=>!t.done);
+  if(filter==='done')arr=arr.filter(t=>t.done);
+  if(filter==='today')arr=arr.filter(t=>t.date===today());
+  if(filter==='overdue')arr=arr.filter(t=>!t.done&&t.date&&t.date<today());
+
+  el('taskList').innerHTML=arr.map(taskHTML).join('')||'<div class="empty">কোনো কাজ নেই</div>';
+}
+
+function addProject(){
+  const n=el('projectName').value.trim();
+  if(!n)return alert('প্রজেক্টের নাম লিখুন');
+
+  data.projects.unshift({
+    id:uid(),name:n,
+    desc:el('projectDesc').value.trim(),
+    date:el('projectDate').value
+  });
+
+  el('projectName').value='';
+  el('projectDesc').value='';
+  el('projectDate').value='';
+  save();
+}
+
+function projectName(id){
+  return data.projects.find(p=>p.id==id)?.name||'Unknown';
+}
+
+function deleteProject(id){
+  if(!confirm('প্রজেক্টটি মুছবেন?'))return;
+  data.projects=data.projects.filter(p=>p.id!=id);
+  data.tasks.forEach(t=>{if(t.project==id)t.project=''});
+  save();
+}
+
+function renderProjects(){
+  el('projectList').innerHTML=data.projects.map(p=>{
+    const tasks=data.tasks.filter(t=>t.project==p.id);
+    const done=tasks.filter(t=>t.done).length;
+    const percent=tasks.length?Math.round(done/tasks.length*100):0;
+    return `<div class="item">
+      <div class="item-main">
+        <strong>${esc(p.name)}</strong>
+        <p>${esc(p.desc||'বিবরণ নেই')}</p>
+        <p>${p.date?'Deadline: '+fmtDate(p.date):''} · ${done}/${tasks.length} Tasks</p>
+        <div class="progress"><div style="width:${percent}%"></div></div>
+      </div>
+      <button class="btn danger small" onclick="deleteProject(${p.id})">Delete</button>
+    </div>`;
+  }).join('')||'<div class="empty">কোনো প্রজেক্ট নেই</div>';
+
+  el('taskProject').innerHTML='<option value="">কোনো প্রজেক্ট নয়</option>'+
+    data.projects.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+}
+
+function addEvent(){
+  const n=el('eventName').value.trim();
+  if(!n)return alert('ইভেন্টের নাম লিখুন');
+
+  data.events.push({
+    id:uid(),name:n,
+    date:el('eventDate').value,
+    time:el('eventTime').value,
+    desc:el('eventDesc').value.trim()
+  });
+
+  el('eventName').value='';
+  el('eventDate').value='';
+  el('eventTime').value='';
+  el('eventDesc').value='';
+  save();
+}
+
+function deleteEvent(id){
+  data.events=data.events.filter(x=>x.id!=id);
+  save();
+}
+
+function renderEvents(){
+  const arr=[...data.events].sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  el('eventList').innerHTML=arr.map(e=>`<div class="item">
+    <div class="item-main"><strong>${esc(e.name)}</strong>
+    <p>${fmtDate(e.date)} ${esc(e.time||'')}</p>
+    <p>${esc(e.desc||'')}</p></div>
+    <button class="btn danger small" onclick="deleteEvent(${e.id})">Delete</button>
+  </div>`).join('')||'<div class="empty">কোনো ইভেন্ট নেই</div>';
+}
+
+function addGoal(){
+  const n=el('goalName').value.trim();
+  if(!n)return alert('লক্ষ্য লিখুন');
+  const target=Math.max(1,Math.min(100,Number(el('goalTarget').value)||100));
+
+  data.goals.unshift({
+    id:uid(),name:n,date:el('goalDate').value,
+    target,progress:0
+  });
+
+  el('goalName').value='';
+  el('goalDate').value='';
+  save();
+}
+
+function updateGoal(id,v){
+  const g=data.goals.find(x=>x.id==id);
+  if(g)g.progress=Math.max(0,Math.min(100,Number(v)||0));
+  save();
+}
+
+function deleteGoal(id){
+  data.goals=data.goals.filter(x=>x.id!=id);
+  save();
+}
+
+function renderGoals(){
+  el('goalList').innerHTML=data.goals.map(g=>`<div class="item">
+    <div class="item-main">
+      <strong>${esc(g.name)}</strong>
+      <p>${g.date?'Deadline: '+fmtDate(g.date):'Deadline নেই'} · ${g.progress}%</p>
+      <div class="progress"><div style="width:${g.progress}%"></div></div>
+      <input type="range" min="0" max="100" value="${g.progress}" onchange="updateGoal(${g.id},this.value)" style="margin-top:8px">
+    </div>
+    <button class="btn danger small" onclick="deleteGoal(${g.id})">Delete</button>
+  </div>`).join('')||'<div class="empty">কোনো লক্ষ্য নেই</div>';
+}
+
+function addSkill(){
+  const n=el('skillName').value.trim();
+  if(!n)return alert('Skill নাম লিখুন');
+  const p=Math.max(0,Math.min(100,Number(el('skillProgress').value)||0));
+
+  data.skills.push({id:uid(),name:n,progress:p});
+  el('skillName').value='';
+  el('skillProgress').value=0;
+  save();
+}
+
+function updateSkill(id,v){
+  const s=data.skills.find(x=>x.id==id);
+  if(s)s.progress=Math.max(0,Math.min(100,Number(v)||0));
+  save();
+}
+
+function deleteSkill(id){
+  data.skills=data.skills.filter(x=>x.id!=id);
+  save();
+}
+
+function renderSkills(){
+  el('skillList').innerHTML=data.skills.map(s=>`<div class="item">
+    <div class="item-main"><strong>${esc(s.name)}</strong><p>${s.progress}%</p>
+      <div class="progress"><div style="width:${s.progress}%"></div></div>
+      <input type="range" min="0" max="100" value="${s.progress}" onchange="updateSkill(${s.id},this.value)" style="margin-top:8px">
+    </div>
+    <button class="btn danger small" onclick="deleteSkill(${s.id})">Delete</button>
+  </div>`).join('')||'<div class="empty">কোনো Skill নেই</div>';
+}
+
+function addJob(){
+  const c=el('jobCompany').value.trim();
+  const p=el('jobPosition').value.trim();
+  if(!c||!p)return alert('Company ও Position লিখুন');
+
+  data.jobs.unshift({
+    id:uid(),company:c,position:p,
+    date:el('jobDate').value,
+    status:el('jobStatus').value,
+    note:el('jobNote').value.trim()
+  });
+
+  el('jobCompany').value='';
+  el('jobPosition').value='';
+  el('jobDate').value='';
+  el('jobNote').value='';
+  save();
+}
+
+function updateJob(id,v){
+  const j=data.jobs.find(x=>x.id==id);
+  if(j)j.status=v;
+  save();
+}
+
+function deleteJob(id){
+  data.jobs=data.jobs.filter(x=>x.id!=id);
+  save();
+}
+
+function renderJobs(){
+  el('jobList').innerHTML=data.jobs.map(j=>`<div class="item">
+    <div class="item-main">
+      <strong>${esc(j.company)}</strong>
+      <p>${esc(j.position)} · ${fmtDate(j.date)}</p>
+      <p>Status: ${esc(j.status)}</p>
+      <p>${esc(j.note||'')}</p>
+      <select onchange="updateJob(${j.id},this.value)">
+        ${['Applied','Interview','Shortlisted','Rejected','Offer'].map(s=>`<option ${s===j.status?'selected':''}>${s}</option>`).join('')}
+      </select>
+    </div>
+    <button class="btn danger small" onclick="deleteJob(${j.id})">Delete</button>
+  </div>`).join('')||'<div class="empty">কোনো আবেদন নেই</div>';
+}
+
+function addNote(){
+  const t=el('noteTitle').value.trim();
+  const b=el('noteBody').value.trim();
+  if(!t&&!b)return alert('নোট লিখুন');
+
+  data.notes.unshift({id:uid(),title:t||'Untitled',body:b});
+  el('noteTitle').value='';
+  el('noteBody').value='';
+  save();
+}
+
+function deleteNote(id){
+  data.notes=data.notes.filter(n=>n.id!=id);
+  save();
+}
+
+function editNote(id){
+  const n=data.notes.find(x=>x.id==id);
+  if(!n)return;
+  const t=prompt('নোটের শিরোনাম:',n.title);
+  if(t===null)return;
+  const b=prompt('নোটের বিবরণ:',n.body);
+  if(b===null)return;
+  n.title=t;n.body=b;
+  save();
+}
+
+function renderNotes(){
+  const q=(el('noteSearch')?.value||'').toLowerCase();
+  const arr=data.notes.filter(n=>(n.title+' '+n.body).toLowerCase().includes(q));
+  el('noteList').innerHTML=arr.map(n=>`<div class="item">
+    <div class="item-main"><strong>${esc(n.title)}</strong><p>${esc(n.body)}</p></div>
+    <div class="row"><button class="btn gray small" onclick="editNote(${n.id})">Edit</button>
+    <button class="btn danger small" onclick="deleteNote(${n.id})">Delete</button></div>
+  </div>`).join('')||'<div class="empty">কোনো নোট নেই</div>';
+}
+
+function saveRoutine(){
+  data.routine={
+    date:today(),
+    sleep:el('sleep').value,
+    water:el('water').value,
+    learning:el('learning').value,
+    exercise:el('exercise').value,
+    goal:el('routineGoal').value
+  };
+  save();
+}
+
+function renderRoutine(){
+  const r=data.routine;
+  if(!r.date){
+    el('routineView').textContent='এখনো কোনো তথ্য সংরক্ষণ করা হয়নি';
+    return;
+  }
+
+  el('routineView').innerHTML=`তারিখ: ${fmtDate(r.date)}<hr>
+    ঘুম: ${esc(r.sleep||'—')} ঘণ্টা<br>
+    পানি: ${esc(r.water||'—')} গ্লাস<br>
+    শেখা: ${esc(r.learning||'—')} মিনিট<br>
+    ব্যায়াম: ${esc(r.exercise||'—')} মিনিট<br>
+    লক্ষ্য: ${esc(r.goal||'—')}`;
+}
+
+let timerSeconds=25*60;
+let timerInterval=null;
+
+function updateTimerDisplay(){
+  const m=Math.floor(timerSeconds/60);
+  const s=timerSeconds%60;
+  el('timerDisplay').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+
+function startTimer(){
+  if(timerInterval)return;
+  const m=Math.max(1,Math.min(180,Number(el('timerMinutes').value)||25));
+  if(timerSeconds<=0)timerSeconds=m*60;
+  if(timerSeconds===25*60&&m!==25)timerSeconds=m*60;
+
+  timerInterval=setInterval(()=>{
+    timerSeconds--;
+    updateTimerDisplay();
+
+    if(timerSeconds<=0){
+      clearInterval(timerInterval);
+      timerInterval=null;
+      alert('Focus Session সম্পন্ন!');
+      timerSeconds=Math.max(1,Number(el('timerMinutes').value)||25)*60;
+      updateTimerDisplay();
+    }
+  },1000);
+}
+
+function pauseTimer(){
+  clearInterval(timerInterval);
+  timerInterval=null;
+}
+
+function resetTimer(){
+  pauseTimer();
+  timerSeconds=Math.max(1,Number(el('timerMinutes').value)||25)*60;
+  updateTimerDisplay();
+}
+
+el('timerMinutes').addEventListener('change',resetTimer);
+
+function addMoney(){
+  const amount=Number(el('moneyAmount').value);
+  if(!(amount>0))return alert('সঠিক পরিমাণ লিখুন');
+
+  data.money.unshift({
+    id:uid(),
+    type:el('moneyType').value,
+    amount,
+    category:el('moneyCategory').value.trim(),
+    desc:el('moneyDesc').value.trim(),
+    date:today()
+  });
+
+  el('moneyAmount').value='';
+  el('moneyCategory').value='';
+  el('moneyDesc').value='';
+  save();
+}
+
+function deleteMoney(id){
+  data.money=data.money.filter(x=>x.id!=id);
+  save();
+}
+
+function renderMoney(){
+  const inc=data.money.filter(x=>x.type==='income').reduce((a,x)=>a+x.amount,0);
+  const out=data.money.filter(x=>x.type==='expense').reduce((a,x)=>a+x.amount,0);
+
+  el('incomeTotal').textContent='৳'+bn(inc);
+  el('expenseTotal').textContent='৳'+bn(out);
+  el('balanceTotal').textContent='৳'+bn(inc-out);
+  el('transactionCount').textContent=bn(data.money.length);
+
+  el('moneyList').innerHTML=data.money.map(m=>`<div class="item">
+    <div class="item-main"><strong>${m.type==='income'?'আয়':'ব্যয়'}: ৳${bn(m.amount)}</strong>
+      <p>${esc(m.category||'ক্যাটাগরি নেই')} · ${esc(m.desc||'বিবরণ নেই')}</p>
+      <p>${fmtDate(m.date)}</p>
+    </div>
+    <button class="btn danger small" onclick="deleteMoney(${m.id})">Delete</button>
+  </div>`).join('')||'<div class="empty">কোনো হিসাব নেই</div>';
+}
+
+function renderAnalytics(){
+  const total=data.tasks.length;
+  const done=data.tasks.filter(t=>t.done).length;
+  const active=total-done;
+  const percent=total?Math.round(done/total*100):0;
+
+  el('analyticsCompletion').textContent=percent+'%';
+  el('analyticsActive').textContent=bn(active);
+  el('analyticsSkills').textContent=bn(data.skills.length);
+  el('analyticsGoals').textContent=bn(data.goals.filter(g=>g.progress>=100).length);
+
+  const max=Math.max(total,1);
+  el('taskChart').innerHTML=`
+    <div class="chart-bar"><label>Completed</label><div class="chart-track"><div class="chart-fill" style="width:${done/max*100}%"></div></div><span>${done}</span></div>
+    <div class="chart-bar"><label>Active</label><div class="chart-track"><div class="chart-fill" style="width:${active/max*100}%"></div></div><span>${active}</span></div>
+  `;
+
+  const inc=data.money.filter(x=>x.type==='income').reduce((a,x)=>a+x.amount,0);
+  const out=data.money.filter(x=>x.type==='expense').reduce((a,x)=>a+x.amount,0);
+  const fm=Math.max(inc,out,1);
+
+  el('financeChart').innerHTML=`
+    <div class="chart-bar"><label>Income</label><div class="chart-track"><div class="chart-fill" style="width:${inc/fm*100}%"></div></div><span>৳${bn(inc)}</span></div>
+    <div class="chart-bar"><label>Expense</label><div class="chart-track"><div class="chart-fill" style="width:${out/fm*100}%"></div></div><span>৳${bn(out)}</span></div>
+  `;
+}
+
+function globalSearch(){
+  const q=el('globalSearch').value.trim().toLowerCase();
+  if(!q){el('searchResults').innerHTML='';return}
+
+  let r=[];
+  data.tasks.forEach(t=>{
+    if((t.name+' '+t.desc).toLowerCase().includes(q))
+      r.push('Task: '+t.name);
+  });
+  data.notes.forEach(n=>{
+    if((n.title+' '+n.body).toLowerCase().includes(q))
+      r.push('Note: '+n.title);
+  });
+  data.projects.forEach(p=>{
+    if((p.name+' '+p.desc).toLowerCase().includes(q))
+      r.push('Project: '+p.name);
+  });
+  data.goals.forEach(g=>{
+    if(g.name.toLowerCase().includes(q))
+      r.push('Goal: '+g.name);
+  });
+  data.skills.forEach(s=>{
+    if(s.name.toLowerCase().includes(q))
+      r.push('Skill: '+s.name);
+  });
+  data.jobs.forEach(j=>{
+    if((j.company+' '+j.position).toLowerCase().includes(q))
+      r.push('Job: '+j.company+' - '+j.position);
+  });
+
+  el('searchResults').innerHTML=r.map(x=>`<div class="item"><strong>${esc(x)}</strong></div>`).join('')||'<div class="empty">কিছু পাওয়া যায়নি</div>';
+}
+
+function renderDashboard(){
+  const total=data.tasks.length;
+  const done=data.tasks.filter(t=>t.done).length;
+  const percent=total?Math.round(done/total*100):0;
+
+  el('totalTasks').textContent=bn(total);
+  el('completedTasks').textContent=bn(done);
+  el('projectCount').textContent=bn(data.projects.length);
+  el('goalCount').textContent=bn(data.goals.length);
+  el('progressText').textContent=percent+'% completed';
+  el('progressBar').style.width=percent+'%';
+
+  const todayArr=data.tasks.filter(t=>t.date===today());
+  el('todayTasks').innerHTML=todayArr.map(taskHTML).join('')||'<div class="empty">আজকের কোনো কাজ নেই</div>';
+  el('recentTasks').innerHTML=data.tasks.slice(0,5).map(taskHTML).join('')||'<div class="empty">কোনো কাজ নেই</div>';
+}
+
+function render(){
+  document.body.classList.toggle('dark',data.theme==='dark');
+
+  renderDashboard();
+  renderTasks();
+  renderProjects();
+  renderEvents();
+  renderGoals();
+  renderSkills();
+  renderJobs();
+  renderNotes();
+  renderRoutine();
+  renderMoney();
+  renderAnalytics();
+}
+
+function exportData(){
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='amar-kormojibon-backup.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+function importData(e){
+  const f=e.target.files[0];
+  if(!f)return;
+
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const d=JSON.parse(reader.result);
+      if(!d||typeof d!=='object')throw Error();
+
+      data={...fresh(),...d};
+      save();
+      alert('Backup Restore সফল হয়েছে');
+    }catch(err){
+      alert('ভুল Backup File');
+    }
+    e.target.value='';
+  };
+  reader.readAsText(f);
+}
+
+function clearData(){
+  if(!confirm('সব তথ্য মুছে ফেলবেন? এই কাজ ফিরিয়ে আনা যাবে না।'))return;
+  data=fresh();
+  save();
+}
+
+el('today').textContent=new Date().toLocaleDateString('bn-BD',{
+  weekday:'long',year:'numeric',month:'long',day:'numeric'
+});
+
+render();
+updateTimerDisplay();
+</script>
+</body>
+</html>
